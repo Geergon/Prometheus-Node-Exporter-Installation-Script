@@ -2,6 +2,11 @@
 
 NODE_EXPORTER_VERSION="1.9.1"
 
+if [ "$EUID" -ne 0 ] || [ -z "$SUDO_USER" ]; then
+  echo "Please run this script with 'sudo'"
+  exit 1
+fi
+
 cd /tmp || exit
 wget https://github.com/prometheus/node_exporter/releases/download/v"$NODE_EXPORTER_VERSION"/node_exporter-"$NODE_EXPORTER_VERSION".linux-amd64.tar.gz
 tar -xf node_exporter-"$NODE_EXPORTER_VERSION".linux-amd64.tar.gz
